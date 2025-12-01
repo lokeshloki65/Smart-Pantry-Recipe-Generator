@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PantryChef - Smart Recipe Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🍳</span>
+                <h1>PantryChef</h1>
+            </div>
+            <p class="tagline">Turn your ingredients into delicious meals</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <div class="container">
+            <div class="app-layout">
+                
+                <!-- Sidebar / Filters -->
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <h2>Preferences</h2>
+                        <button class="toggle-filters" id="toggleFilters">
+                            <span class="toggle-icon">▼</span>
+                        </button>
+                    </div>
+                    
+                    <div class="filters" id="filtersContainer">
+                        <!-- Dietary Preferences -->
+                        <div class="filter-group">
+                            <h3>Dietary</h3>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="dietary" value="Vegetarian">
+                                <span>🥬 Vegetarian</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="dietary" value="Vegan">
+                                <span>🌱 Vegan</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="dietary" value="Gluten-Free">
+                                <span>🌾 Gluten-Free</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="dietary" value="Keto">
+                                <span>🥑 Keto</span>
+                            </label>
+                        </div>
+
+                        <!-- Meal Type -->
+                        <div class="filter-group">
+                            <h3>Meal Type</h3>
+                            <select id="mealType" class="select-input">
+                                <option value="Any">Any</option>
+                                <option value="Breakfast">🌅 Breakfast</option>
+                                <option value="Lunch">☀️ Lunch</option>
+                                <option value="Dinner">🌙 Dinner</option>
+                                <option value="Snack">🍿 Snack</option>
+                            </select>
+                        </div>
+
+                        <!-- Cooking Time -->
+                        <div class="filter-group">
+                            <h3>Cooking Time</h3>
+                            <label class="radio-label">
+                                <input type="radio" name="cookingTime" value="Under 15 minutes" checked>
+                                <span>⚡ Under 15 min</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="cookingTime" value="Under 30 minutes">
+                                <span>⏱️ Under 30 min</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="cookingTime" value="30-60 minutes">
+                                <span>🕐 30-60 min</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="cookingTime" value="Any duration">
+                                <span>♾️ Any</span>
+                            </label>
+                        </div>
+
+                        <!-- View Saved Button -->
+                        <button class="btn btn-secondary" id="viewSavedBtn">
+                            📚 View Saved Recipes
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Main Content Area -->
+                <div class="content">
+                    
+                    <!-- Ingredient Input Section -->
+                    <section class="pantry-section">
+                        <h2>What's in your pantry?</h2>
+                        <div class="input-container">
+                            <input 
+                                type="text" 
+                                id="ingredientInput" 
+                                class="ingredient-input"
+                                placeholder="Type an ingredient and press Enter..."
+                            >
+                        </div>
+                        
+                        <div class="tags-container" id="tagsContainer"></div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-clear" id="clearAllBtn">Clear All</button>
+                            <button class="btn btn-primary" id="generateBtn">
+                                <span class="btn-text">Generate Recipe</span>
+                                <span class="btn-icon">✨</span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Loading State -->
+                    <div class="loading-container" id="loadingContainer">
+                        <div class="loading-spinner"></div>
+                        <p class="loading-text">Chef is crafting your recipe...</p>
+                    </div>
+
+                    <!-- Recipe Display -->
+                    <section class="recipe-section" id="recipeSection">
+                        <div class="recipe-card" id="recipeCard">
+                            <!-- Recipe content will be injected here -->
+                        </div>
+                    </section>
+
+                    <!-- Saved Recipes Modal -->
+                    <div class="modal" id="savedModal">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h2>Saved Recipes</h2>
+                                <button class="modal-close" id="closeModal">&times;</button>
+                            </div>
+                            <div class="modal-body" id="savedRecipesList">
+                                <!-- Saved recipes will be listed here -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with ❤️ using Google Gemini AI | PantryChef © 2024</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
